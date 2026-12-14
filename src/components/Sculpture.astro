@@ -1,0 +1,32 @@
+﻿---
+const { name } = Astro.props;
+---
+<div class="artwork" aria-hidden="true">
+  <div class="orbit"></div>
+  <canvas data-sculpture={name}></canvas>
+  <img loading="lazy" src={`/${name}.webp`} alt="" width="900" height="900" />
+</div>
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(entries=>{
+    if (entries.some(entry=>entry.isIntersecting) && !motion.matches) {
+      observer.disconnect();
+      motion.removeEventListener('change', observe);
+      import('../scripts/sculptures').then(m=>m.animateSculptures(motion));
+    }
+  }, {rootMargin:'350px'});
+  function observe() {
+    observer.disconnect();
+    if (!motion.matches) document.querySelectorAll('[data-sculpture]').forEach(el=>observer.observe(el));
+  }
+  motion.addEventListener('change',observe);
+  observe();
+</script>
+<style>
+  .artwork { position:relative; aspect-ratio:1; width:100%; pointer-events:none; }
+  canvas,img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 26px 18px #060f4933); }
+  .orbit { position:absolute; inset:29% -1%; border:1px solid currentColor; opacity:.42; transform:rotate(-25deg); border-radius:50%; }
+  .orbit::after { content:''; position:absolute; top:19%; left:9%; width:12px; height:12px; background:currentColor; border-radius:50%; }
+  @media(prefers-reduced-motion:no-preference){ canvas.painted + img { visibility:hidden; } }
+  @media(prefers-reduced-motion:reduce){ canvas { visibility:hidden; } }
+</style>

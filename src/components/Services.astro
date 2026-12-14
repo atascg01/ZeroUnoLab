@@ -1,96 +1,137 @@
----
+﻿---
+import Sculpture from "./Sculpture.astro";
 import { Icon } from "astro-icon/components";
-import { useTranslations } from "../utils/i18n";
-import { defaultLang, ui } from "../i18n/ui";
 
-const lang = (Astro.currentLocale || defaultLang) as keyof typeof ui;
-const t = useTranslations(lang);
+const en = Astro.currentLocale === "en";
+const services = [
+  {
+    title: en ? "Marketing agency" : "Agencia de marketing",
+    intro: en
+      ? "What do people ask before they buy from you? We use those questions to shape your social posts and the pages on your website."
+      : "¿Qué te preguntan tus clientes antes de comprar? De esas conversaciones salen las ideas para tus redes y los contenidos de tu web.",
+    items: en ? [
+      ["Social media management", "We choose channels based on who you want to reach. We plan posts around your launches, seasonal peaks and the questions your customers ask most."],
+      ["Website design", "We design each page around what your visitors need to do. For a restaurant, that might mean going from the menu to a table booking. For a studio, from a portfolio to a quote request."],
+      ["Website maintenance", "We agree on what needs regular attention and how often. That could mean updating a seasonal menu, changing prices or checking that bookings reach your calendar."],
+    ] : [
+      ["Gestión de redes sociales", "Elegimos contigo las redes donde está tu público. Planificamos las publicaciones según tus lanzamientos, tus temporadas de más actividad y las dudas que recibes a diario."],
+      ["Creación de páginas web", "Diseñamos cada página pensando en lo que viene a hacer tu cliente. En un restaurante, pasar de consultar la carta a reservar mesa. En un estudio de arquitectura, ver proyectos similares al que tiene en mente y pedir presupuesto."],
+      ["Mantenimiento web", "Acordamos qué hay que revisar y con qué frecuencia. Puede ser renovar la carta cada temporada, actualizar tarifas o comprobar que las reservas llegan a tu agenda."],
+    ],
+  },
+  {
+    title: en ? "Custom software" : "Software a medida",
+    intro: en
+      ? "Show us how you handle an order, a booking or a job today. We’ll design the screens, permissions and integrations to fit each step."
+      : "Enséñanos cómo gestionas hoy un pedido, una reserva o un encargo. A partir de ahí diseñamos las pantallas, los permisos y las conexiones con tus herramientas.",
+    items: en ? [
+      ["Web applications", "We build portals and dashboards around what each person needs to see and do. A customer can approve a quote while your team sees costs and deadlines."],
+      ["Mobile apps", "We design iOS and Android apps for the places people actually use them. A technician on site could attach photos, collect a signature and send a report from one screen."],
+      ["Process automation", "You decide the rules and exceptions. For example, an order can update stock automatically, while an unusually large discount goes to a manager for approval."],
+    ] : [
+      ["Aplicaciones web", "Creamos portales y paneles según lo que cada persona necesita ver y hacer. Tu cliente puede aprobar un presupuesto y tu equipo consultar los costes y los plazos del mismo encargo."],
+      ["Apps móviles", "Diseñamos apps para iOS y Android pensando en dónde y cómo se usan. Por ejemplo, un técnico a domicilio puede adjuntar fotos, recoger una firma y enviar el parte desde una sola pantalla."],
+      ["Automatización de procesos", "Tú defines las reglas y las excepciones. Por ejemplo, un pedido puede actualizar el inventario automáticamente y un descuento superior al límite que elijas puede requerir tu aprobación."],
+    ],
+  },
+];
+const steps = en ? [
+  ["Show us how you work", "Walk us through a recent customer enquiry or a task your team repeats. We’ll identify what works well and where people get stuck."],
+  ["Choose what comes first", "We agree on a goal, what to include in the first version and what can wait. Your proposal details the scope, timing and cost."],
+  ["Try it before launch", "Review sample posts in your brand’s voice or try a prototype with a real order. Your feedback shapes the next version."],
+  ["See what changed", "After launch, we review the outcome that matters to you, from enquiries through your website to time spent processing an order."],
+] : [
+  ["Conocemos tu negocio", "Nos enseñas una consulta reciente de un cliente o una tarea que tu equipo repite a diario. Vemos qué funciona y dónde surgen las dificultades."],
+  ["Tú marcas las prioridades", "Acordamos qué quieres conseguir, por dónde empezar y qué puede esperar. Recibes una propuesta con el alcance, los plazos y el presupuesto."],
+  ["Lo pruebas antes de publicar", "Revisas cómo suena tu marca en las primeras publicaciones o pruebas un prototipo con un pedido real. Ajustamos los detalles contigo."],
+  ["Medimos lo que te importa", "Tras el lanzamiento, revisamos contigo qué ha cambiado. Según tu objetivo, pueden ser las consultas que llegan por la web o el tiempo que lleva tramitar un pedido."],
+];
 ---
 
-<section id="services" class="py-24 bg-dark-bg relative">
-  <div class="container mx-auto px-6">
-    <h2 class="text-4xl md:text-6xl font-bold mb-16 text-center">
-      {t("services.title")}
-      <span class="text-neon-blue">{t("services.titleHighlight")}</span>
-    </h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Web Development Card -->
-      <div
-        class="group relative p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-neon-blue/50 transition-all duration-300 hover:-translate-y-2 overflow-hidden"
-      >
-        <div
-          class="absolute inset-0 bg-gradient-to-br from-neon-blue/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        >
+<section id="services" aria-label={en ? "Our services" : "Nuestros servicios"}>
+  {services.map(({ title, intro, items }, index) => (
+    <article class="blend">
+      <div class="wrap panel">
+        <div class="description">
+          <div class="label"><span>0{index+1} / 02</span>{en ? "Services" : "Servicios"}</div>
+          <h2>{title}</h2>
+          <p class="intro-text">{intro}</p>
+          {items.map(([label, description]) => (
+            <details>
+              <summary>{label}<Icon name="lucide:plus" size={24} aria-hidden="true" /></summary>
+              <p>{description}</p>
+            </details>
+          ))}
+          <a href="#contact">{index ? (en ? "Discuss my project" : "Hablemos de mi proyecto") : (en ? "Discuss my brand" : "Hablemos de mi marca")} <Icon name="lucide:arrow-up-right" size={21}/></a>
         </div>
-        <h3 class="text-2xl font-bold mb-4 relative z-10">
-          {t("services.web.title")}
-        </h3>
-        <p class="text-gray-400 relative z-10">
-          {t("services.web.desc")}
-        </p>
+        <Sculpture name={index ? "stack" : "signal"}/>
       </div>
-
-      <!-- Mobile Apps Card (Formatted as a larger item if grid allows, or standard) -->
-      <div
-        class="group relative p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-neon-pink/50 transition-all duration-300 hover:-translate-y-2 overflow-hidden md:col-span-2"
-      >
-        <div
-          class="absolute inset-0 bg-gradient-to-br from-neon-pink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        >
-        </div>
-        <h3 class="text-2xl font-bold mb-4 relative z-10">
-          {t("services.apps.title")}
-        </h3>
-        <p class="text-gray-400 relative z-10 max-w-xl">
-          {t("services.apps.desc")}
-        </p>
-        <!-- Tech Icons (Replacing confusing slider) -->
-        <div class="mt-8 flex gap-4 relative z-10">
-          <div
-            class="p-3 bg-white/10 rounded-full hover:bg-white/20 transition-colors duration-300"
-          >
-            <Icon name="simple-icons:apple" class="w-6 h-6 text-white" />
-          </div>
-          <div
-            class="p-3 bg-white/10 rounded-full hover:bg-white/20 transition-colors duration-300"
-          >
-            <Icon name="simple-icons:android" class="w-6 h-6 text-white" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Social Media -->
-      <div
-        class="group relative p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-neon-purple/50 transition-all duration-300 hover:-translate-y-2 overflow-hidden md:col-span-2 lg:col-span-1"
-      >
-        <div
-          class="absolute inset-0 bg-gradient-to-br from-neon-purple/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        >
-        </div>
-        <h3 class="text-2xl font-bold mb-4 relative z-10">
-          {t("services.social.title")}
-        </h3>
-        <p class="text-gray-400 relative z-10">
-          {t("services.social.desc")}
-        </p>
-      </div>
-
-      <!-- Other Services / Bento filler -->
-      <div
-        class="group relative p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-neon-blue/50 transition-all duration-300 hover:-translate-y-2 overflow-hidden md:col-span-2"
-      >
-        <div
-          class="absolute inset-0 bg-gradient-to-br from-neon-blue/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        >
-        </div>
-        <h3 class="text-2xl font-bold mb-4 relative z-10">
-          {t("services.transform.title")}
-        </h3>
-        <p class="text-gray-400 relative z-10">
-          {t("services.transform.desc")}
-        </p>
-      </div>
+    </article>
+  ))}
+</section>
+<section id="process" class="blend" aria-labelledby="process-title">
+  <div class="wrap panel">
+    <div class="pinned">
+      <h2 id="process-title">{en ? "How we work" : "Cómo trabajamos"}<span>.</span></h2>
+      <Sculpture name="loop"/>
     </div>
+    <ol>
+      {steps.map(([title, description], i) => (
+        <li>
+          <span aria-hidden="true">0{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
+<style>
+  article { --surface:var(--lime); color:#090a0d; }
+  article + article { --surface:#1633d7; color:white; }
+  .panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8%; align-items:center; padding-block:clamp(72px,8vw,130px); }
+  article + article .description { order:1; }
+  .label { font:12px monospace; text-transform:uppercase; letter-spacing:.14em; display:flex; align-items:center; gap:16px; }
+  .label span { border:1px solid; border-radius:40px; padding:6px 12px; }
+  h2 { font-size:clamp(48px,6.6vw,96px); font-weight:600; letter-spacing:-.08em; line-height:.97; margin:32px 0 0; text-wrap:balance; }
+  .intro-text { max-width:48ch; font-size:clamp(17px,1.35vw,21px); line-height:1.5; letter-spacing:-.02em; margin:24px 0 32px; }
+  details { border-top:1px solid color-mix(in srgb,currentColor 38%, transparent); }
+  details:last-of-type { border-bottom:1px solid color-mix(in srgb,currentColor 38%, transparent); }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:10px; list-style:none; font-size:clamp(17px,1.55vw,24px); letter-spacing:-.04em; font-weight:500; cursor:pointer; padding:21px 0; }
+  summary::-webkit-details-marker { display:none; }
+  summary :global(svg) { flex-shrink:0; }
+  details[open] :global(svg) { transform:rotate(45deg); }
+  details p { padding:0 6% 25px 0; line-height:1.6; }
+  a { display:inline-flex; gap:18px; align-items:center; margin-top:37px; font-size:16px; font-weight:600; border-bottom:1px solid; padding-bottom:5px; }
+  a :global(svg),summary { transition:transform .35s ease; }
+  a:hover :global(svg) { transform:translate(4px,-4px); }
+  summary:hover { transform:translateX(5px); }
+  #process { --surface:#08090d; color:white; }
+  #process .panel { align-items:start; }
+  .pinned { position:sticky; top:10vh; }
+  .pinned h2 { margin:0; }
+  .pinned :global(.artwork) { max-width:min(95%,52vh); margin:1rem auto 0; }
+  h2 span,li span { color:var(--lime); }
+  li { border-top:1px solid #ffffff40; padding:32px 0 54px; }
+  li span { font:500 16px monospace; }
+  h3 { font-size:clamp(32px,3.3vw,54px); line-height:1.05; letter-spacing:-.06em; font-weight:500; margin:22px 0 16px; }
+  li p { font-size:clamp(16px,1.4vw,20px); color:#b9bdca; max-width:42ch; line-height:1.55; }
+  @media(prefers-reduced-motion:no-preference) {
+    @supports(animation-timeline:view()) {
+      li::before { content:""; display:block; height:2px; margin:-33px 0 31px; background:var(--lime); transform-origin:left; animation:trace linear both; animation-timeline:view(); animation-range:entry 0% cover 55%; }
+      @keyframes trace { from { transform:scaleX(0); } }
+    }
+  }
+  @media(max-width:760px) {
+    .panel { grid-template-columns:1fr; gap:30px; padding-block:58px; }
+    .description { display:contents; }
+    article .panel { gap:0; }
+    .panel :global(.artwork) { width:min(80%,340px); margin:0 auto; }
+    article .panel :global(.artwork) { grid-row:4; }
+    h2 { font-size:clamp(46px,13vw,74px); margin:22px 0 0; }
+    .pinned { position:static; }
+    a { justify-self:start; }
+    li { padding-bottom:35px; }
+    li:last-child { padding-bottom:0; }
+  }
+</style>
