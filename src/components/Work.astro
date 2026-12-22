@@ -6,7 +6,7 @@ import lunaMobile from "../assets/work/luna-movil.webp";
 import alcapone from "../assets/work/alcapone-carta.webp";
 import alcaponeDoor from "../assets/work/alcapone-puerta.webp";
 import coins from "../assets/work/eclectico-monedas.webp";
-import training from "../assets/work/eclectico-entrenamiento.webp";
+import records from "../assets/work/eclectico-records.webp";
 import membership from "../assets/work/eclectico-socio.webp";
 import cafe from "../assets/work/fidelizat-cafe.webp";
 import flowers from "../assets/work/fidelizat-flores.webp";
@@ -15,6 +15,7 @@ import pizza from "../assets/work/fidelizat-pizza.webp";
 const en = Astro.currentLocale === "en";
 // `surface` feeds the page colour in scripts/scroll-color.ts and must be a 6-digit hex.
 // `images`: websites take [desktop, phone]; apps take [left, centre, right].
+// Phone captures already include the device frame and a transparent background.
 const projects = [
   {
     name: "Centro de Estudios Luna",
@@ -57,7 +58,7 @@ const projects = [
     surface: "#c4c5c7",
     layout: "app",
     images: [
-      [training, en ? "Training screen with stopwatch and one-rep max calculator" : "Pantalla de entrenamiento con cronómetro y calculadora de repetición máxima"],
+      [records, en ? "Personal records with weight, reps and a photo" : "Récords personales con peso, repeticiones y foto"],
       [coins, en ? "Coin balance and history" : "Saldo e historial de monedas"],
       [membership, en ? "Digital membership card" : "Carné de socio digital"],
     ],
@@ -93,7 +94,8 @@ const projects = [
                 <Image
                   src={src}
                   alt={alt}
-                  widths={project.layout === "site" && i === 0 ? [640, 1100, 1800] : [320, 480, 720]}
+                  class:list={{ phone: project.name === "Eclectico" || (project.layout === "site" && i === 1) }}
+                  widths={project.layout === "site" && i === 0 ? [640, 1100, 1800] : [320, 480, 720, 946]}
                   sizes={project.layout === "site" && i === 0 ? "(max-width:760px) 90vw, 1100px" : "(max-width:760px) 45vw, 300px"}
                 />
               ))}
@@ -133,15 +135,17 @@ const projects = [
   a :global(svg) { transition:transform .35s ease; }
   a:hover :global(svg) { transform:translate(4px,-4px); }
   figcaption { font-size:14px; text-align:center; margin-top:28px; }
-  .shots :global(img) { height:auto; box-shadow:0 30px 60px -18px #0009; }
+  .shots :global(img) { height:auto; }
+  .shots :global(img:not(.phone)) { box-shadow:0 30px 60px -18px #0009; }
+  .shots :global(.phone) { filter:drop-shadow(0 22px 24px #0006); }
 
   /* Websites: desktop capture with the phone overlapping one corner. */
   .site .shots { position:relative; padding:0 9% 5% 0; }
   .site .shots :global(img:first-child) { width:100%; border-radius:clamp(8px,1.2vw,18px); }
-  .site .shots :global(img:last-child) { position:absolute; right:0; bottom:0; width:21%; border-radius:clamp(12px,2vw,28px); }
+  .site .shots :global(img:last-child) { position:absolute; right:0; bottom:0; width:23%; }
   .site:nth-child(2) .shots { padding:0 0 5% 9%; }
   .site:nth-child(2) .shots :global(img:last-child) { right:auto; left:0; }
-  .site:nth-child(2) .shots :global(img) { outline:1px solid #ffffff2e; }
+  .site:nth-child(2) .shots :global(img:first-child) { outline:1px solid #ffffff2e; }
   .site .about { display:grid; grid-template-columns:1fr 1fr; gap:32px 8%; margin-top:clamp(36px,4vw,60px); }
 
   /* Apps: three screens fanned out next to the text. */
@@ -150,7 +154,8 @@ const projects = [
   .app:nth-child(3) .project { grid-template-columns:1fr 1.35fr; }
   .app .about > div + div { margin-top:28px; }
   .app .shots { display:grid; grid-template-columns:repeat(3,1fr); align-items:center; padding:5% 6%; }
-  .app .shots :global(img) { grid-row:1; width:124%; max-width:none; margin-left:-12%; border-radius:clamp(14px,2vw,28px); }
+  .app .shots :global(img) { grid-row:1; width:124%; max-width:none; margin-left:-12%; }
+  .app .shots :global(img:not(.phone)) { border-radius:clamp(14px,2vw,28px); }
   .app .shots :global(img:nth-child(1)) { transform:translateY(5%) rotate(-7deg); }
   .app .shots :global(img:nth-child(2)) { z-index:1; }
   .app .shots :global(img:nth-child(3)) { transform:translateY(5%) rotate(7deg); }
@@ -172,7 +177,7 @@ const projects = [
     .wrap { padding-block:58px; }
     .site .about { grid-template-columns:1fr; gap:22px; }
     .site .shots,.site:nth-child(2) .shots { padding-bottom:14%; }
-    .site .shots :global(img:last-child) { width:29%; }
+    .site .shots :global(img:last-child) { width:34%; }
     .app .about > div + div { margin-top:22px; }
   }
 </style>
