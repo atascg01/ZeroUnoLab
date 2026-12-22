@@ -1,0 +1,178 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import luna from "../assets/work/luna.webp";
+import lunaMobile from "../assets/work/luna-movil.webp";
+import alcapone from "../assets/work/alcapone-carta.webp";
+import alcaponeDoor from "../assets/work/alcapone-puerta.webp";
+import coins from "../assets/work/eclectico-monedas.webp";
+import training from "../assets/work/eclectico-entrenamiento.webp";
+import membership from "../assets/work/eclectico-socio.webp";
+import cafe from "../assets/work/fidelizat-cafe.webp";
+import flowers from "../assets/work/fidelizat-flores.webp";
+import pizza from "../assets/work/fidelizat-pizza.webp";
+
+const en = Astro.currentLocale === "en";
+// `surface` feeds the page colour in scripts/scroll-color.ts and must be a 6-digit hex.
+// `images`: websites take [desktop, phone]; apps take [left, centre, right].
+const projects = [
+  {
+    name: "Centro de Estudios Luna",
+    kind: en ? "Website for a tutoring centre in León" : "Página web para una academia de León",
+    text: en
+      ? "Families can check courses, prices and how classes work before getting in touch. Each course has its own page, and asking about it takes them to the enquiry form."
+      : "Las familias consultan los cursos, los precios y cómo son las clases antes de escribir. Cada curso tiene su página y desde ella se llega al formulario para pedir información.",
+    links: [[en ? "Visit website" : "Ver la web", "https://www.centrodeestudiosluna.com/"]],
+    surface: "#f1e7d6",
+    layout: "site",
+    images: [
+      [luna, en ? "Centro de Estudios Luna homepage, with a large moon beside the headline" : "Portada de Centro de Estudios Luna, con una gran luna junto al titular"],
+      [lunaMobile, en ? "The same homepage on a phone" : "La misma portada en el móvil"],
+    ],
+  },
+  {
+    name: "Al Capone",
+    kind: en ? "Website for a secret cocktail bar in Ibiza" : "Página web para un bar secreto de Ibiza",
+    text: en
+      ? "You knock on the door and give the password, just like at a speakeasy. Inside, you browse the menu one cocktail at a time and book on WhatsApp. In Spanish and English."
+      : "Llamas a la puerta y das la contraseña, como en un speakeasy. Dentro recorres la carta cóctel a cóctel y reservas por WhatsApp. En español y en inglés.",
+    links: [[en ? "Visit website" : "Ver la web", en ? "https://alcaponeibiza.com/en/" : "https://alcaponeibiza.com/"]],
+    surface: "#0b0a12",
+    layout: "site",
+    images: [
+      [alcapone, en ? "Al Capone cocktail menu with the margarita in the centre" : "Carta de cócteles de Al Capone con el margarita en el centro"],
+      [alcaponeDoor, en ? "The bar’s door asking for a password, on a phone" : "La puerta del bar pidiendo la contraseña, en el móvil"],
+    ],
+  },
+  {
+    name: "Eclectico",
+    kind: en ? "iOS and Android app for a training and nutrition centre" : "App para iOS y Android de un centro de entrenamiento y nutrición",
+    text: en
+      ? "Members earn coins when they hit their step goal, log their personal records and carry their membership card on their phone. The team organises classes in the app’s calendar."
+      : "Los socios ganan monedas al cumplir su meta de pasos, apuntan sus récords y llevan el carné en el móvil. El equipo organiza las clases en el calendario de la app.",
+    links: [
+      ["App Store", "https://apps.apple.com/es/app/eclectico/id6757826221"],
+      ["Google Play", "https://play.google.com/store/apps/details?id=com.atascg.eclecticoapp"],
+    ],
+    surface: "#c4c5c7",
+    layout: "app",
+    images: [
+      [training, en ? "Training screen with stopwatch and one-rep max calculator" : "Pantalla de entrenamiento con cronómetro y calculadora de repetición máxima"],
+      [coins, en ? "Coin balance and history" : "Saldo e historial de monedas"],
+      [membership, en ? "Digital membership card" : "Carné de socio digital"],
+    ],
+  },
+  {
+    name: "Fidelizat",
+    kind: en ? "Digital loyalty cards for local businesses" : "Tarjetas de fidelización digitales para comercios",
+    text: en
+      ? "Customers keep their stamp card in Apple Wallet or Google Wallet, with no extra app to download. The shop picks the colours and icons, stamps by scanning a QR code and can message customers who haven’t been back in a while."
+      : "El cliente guarda su tarjeta de sellos en Apple Wallet o Google Wallet, sin descargar otra app. El comercio elige colores e iconos, sella escaneando un QR y puede avisar a quien lleva tiempo sin volver.",
+    links: [[en ? "See Fidelizat" : "Ver Fidelizat", "https://www.fidelizat.com/"]],
+    surface: "#ffc53d",
+    layout: "app",
+    note: en ? "Sample cards made with the Fidelizat editor." : "Tarjetas de ejemplo hechas con el editor de Fidelizat.",
+    images: [
+      [flowers, en ? "Loyalty card for a florist" : "Tarjeta de sellos de una floristería"],
+      [cafe, en ? "Loyalty card for a café" : "Tarjeta de sellos de una cafetería"],
+      [pizza, en ? "Loyalty card for a pizzeria" : "Tarjeta de sellos de una pizzería"],
+    ],
+  },
+] as const;
+---
+
+<section id="work" aria-labelledby="work-title">
+  {projects.map((project, index) => (
+    <article class:list={["blend", project.layout]} style={`--surface:${project.surface}`}>
+      <div class="wrap">
+        {index === 0 && <h2 id="work-title">{en ? "Our work" : "Proyectos"}</h2>}
+        <div class="project">
+          <figure>
+            <div class="shots">
+              {project.images.map(([src, alt], i) => (
+                <Image
+                  src={src}
+                  alt={alt}
+                  widths={project.layout === "site" && i === 0 ? [640, 1100, 1800] : [320, 480, 720]}
+                  sizes={project.layout === "site" && i === 0 ? "(max-width:760px) 90vw, 1100px" : "(max-width:760px) 45vw, 300px"}
+                />
+              ))}
+            </div>
+            {"note" in project && <figcaption>{project.note}</figcaption>}
+          </figure>
+          <div class="about">
+            <div>
+              <h3>{project.name}</h3>
+              <p class="kind">{project.kind}</p>
+            </div>
+            <div>
+              <p>{project.text}</p>
+              <div class="links">
+                {project.links.map(([label, href]) => (
+                  <a href={href} aria-label={`${label}: ${project.name}`}>{label} <Icon name="lucide:arrow-up-right" size={20} /></a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  article { color:#08090d; overflow:clip; }
+  article:nth-child(2) { color:white; }
+  .wrap { padding-block:clamp(72px,8vw,130px); }
+  h2 { font-size:clamp(56px,10.5vw,150px); font-weight:600; letter-spacing:-.08em; line-height:.97; margin-bottom:clamp(36px,5vw,72px); }
+  h3 { font-size:clamp(40px,5vw,72px); font-weight:600; letter-spacing:-.07em; line-height:1; text-wrap:balance; }
+  p { font-size:clamp(16px,1.35vw,20px); line-height:1.55; max-width:46ch; }
+  .kind { font-weight:600; margin-top:16px; }
+  .links { display:flex; flex-wrap:wrap; gap:14px 32px; margin-top:28px; }
+  a { display:inline-flex; align-items:center; gap:14px; font-weight:600; border-bottom:1px solid; padding-bottom:5px; }
+  a :global(svg) { transition:transform .35s ease; }
+  a:hover :global(svg) { transform:translate(4px,-4px); }
+  figcaption { font-size:14px; text-align:center; margin-top:28px; }
+  .shots :global(img) { height:auto; box-shadow:0 30px 60px -18px #0009; }
+
+  /* Websites: desktop capture with the phone overlapping one corner. */
+  .site .shots { position:relative; padding:0 9% 5% 0; }
+  .site .shots :global(img:first-child) { width:100%; border-radius:clamp(8px,1.2vw,18px); }
+  .site .shots :global(img:last-child) { position:absolute; right:0; bottom:0; width:21%; border-radius:clamp(12px,2vw,28px); }
+  .site:nth-child(2) .shots { padding:0 0 5% 9%; }
+  .site:nth-child(2) .shots :global(img:last-child) { right:auto; left:0; }
+  .site:nth-child(2) .shots :global(img) { outline:1px solid #ffffff2e; }
+  .site .about { display:grid; grid-template-columns:1fr 1fr; gap:32px 8%; margin-top:clamp(36px,4vw,60px); }
+
+  /* Apps: three screens fanned out next to the text. */
+  .app .project { display:grid; grid-template-columns:1.35fr 1fr; gap:7%; align-items:center; }
+  .app:nth-child(3) figure { order:1; }
+  .app:nth-child(3) .project { grid-template-columns:1fr 1.35fr; }
+  .app .about > div + div { margin-top:28px; }
+  .app .shots { display:grid; grid-template-columns:repeat(3,1fr); align-items:center; padding:5% 6%; }
+  .app .shots :global(img) { grid-row:1; width:124%; max-width:none; margin-left:-12%; border-radius:clamp(14px,2vw,28px); }
+  .app .shots :global(img:nth-child(1)) { transform:translateY(5%) rotate(-7deg); }
+  .app .shots :global(img:nth-child(2)) { z-index:1; }
+  .app .shots :global(img:nth-child(3)) { transform:translateY(5%) rotate(7deg); }
+
+  @media(prefers-reduced-motion:no-preference) {
+    @supports(animation-timeline:view()) {
+      .app .shots :global(img:not(:nth-child(2))) { animation:fan linear backwards; animation-timeline:view(); animation-range:entry 20% cover 45%; }
+      .app .shots :global(img:nth-child(1)) { --from:70%; }
+      .app .shots :global(img:nth-child(3)) { --from:-70%; }
+      @keyframes fan { from { transform:translateX(var(--from)); } }
+    }
+  }
+  @media(max-width:950px) {
+    .app .project,.app:nth-child(3) .project { grid-template-columns:1fr; gap:44px; }
+    .app:nth-child(3) figure { order:0; }
+    .app .shots { max-width:640px; margin-inline:auto; }
+  }
+  @media(max-width:760px) {
+    .wrap { padding-block:58px; }
+    .site .about { grid-template-columns:1fr; gap:22px; }
+    .site .shots,.site:nth-child(2) .shots { padding-bottom:14%; }
+    .site .shots :global(img:last-child) { width:29%; }
+    .app .about > div + div { margin-top:22px; }
+  }
+</style>
